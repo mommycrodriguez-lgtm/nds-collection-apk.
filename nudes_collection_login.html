@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUDES COLLECTION | Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ min-height:100vh;display:flex;justify-content:center;align-items:center;
+ padding:20px;font-family:Arial,sans-serif;color:#fff;
+ background:radial-gradient(circle at top,#6420a0,transparent 45%),
+ linear-gradient(135deg,#10051d,#080510,#200638)
+}
+.login-container{
+ width:100%;max-width:390px;padding:38px 28px;
+ background:rgba(30,12,48,.94);border:1px solid #8e44cc;
+ border-radius:22px;box-shadow:0 0 35px rgba(153,50,255,.3);text-align:center
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#d9a4ff;text-shadow:0 0 15px #a020f0}
+.logo-icon{font-size:45px;margin-bottom:12px}
+.subtitle{color:#c5a6dd;font-size:13px;margin:12px 0 32px;line-height:1.7}
+.input-group{text-align:left;margin-bottom:20px}
+label{display:block;color:#d9b7f4;font-size:12px;margin-bottom:9px;letter-spacing:1px}
+input{width:100%;padding:15px;background:#170b24;border:1px solid #61338a;border-radius:10px;color:white;font-size:14px;outline:none}
+input:focus{border-color:#c77dff;box-shadow:0 0 10px #7829b5}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:65px}
+.password-wrap button{position:absolute;right:12px;top:13px;background:none;border:0;color:#d9a4ff;cursor:pointer;font-size:12px}
+.login-btn{width:100%;padding:16px;border:0;border-radius:10px;background:linear-gradient(90deg,#7625b5,#b04cff);color:white;font-weight:bold;font-size:15px;letter-spacing:2px;cursor:pointer;margin-top:10px;box-shadow:0 0 20px rgba(174,76,255,.4)}
+.login-btn:active{transform:scale(.97)}
+.login-btn:disabled{opacity:.6;cursor:wait}
+#message{margin-top:18px;font-size:13px;min-height:18px;line-height:1.5}
+.footer{margin-top:30px;color:#9875b2;font-size:11px;line-height:1.8}
+</style>
+</head>
+<body>
+<main class="login-container">
+ <div class="logo-icon">💜</div>
+ <div class="logo">NUDES COLLECTION</div>
+ <p class="subtitle">WELCOME BACK<br>LOGIN TO CONTINUE</p>
+
+ <form id="loginForm">
+  <div class="input-group">
+   <label for="email">EMAIL ADDRESS</label>
+   <input type="email" id="email" placeholder="Enter your email"
+    autocomplete="username" required>
+  </div>
+  <div class="input-group">
+   <label for="password">PASSWORD</label>
+   <div class="password-wrap">
+    <input type="password" id="password" placeholder="Enter your password"
+     autocomplete="current-password" required>
+    <button type="button" id="togglePassword" aria-label="Show password">SHOW</button>
+   </div>
+  </div>
+  <button type="submit" class="login-btn" id="loginBtn">LOGIN</button>
+ </form>
+
+ <p id="message" role="status" aria-live="polite"></p>
+ <div class="footer">NUDES COLLECTION © 2026<br>18+ ONLY • PRIVACY • SECURITY</div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+ getAuth,
+ signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBrpQ5oKAqZXe1aNCymzV4qVf-ok2nbmKI",
+ authDomain: "long-in-a3c03.firebaseapp.com",
+ projectId: "long-in-a3c03",
+ storageBucket: "long-in-a3c03.firebasestorage.app",
+ messagingSenderId: "351474424367",
+ appId: "1:351474424367:web:b4e1ecaa3c882cb2d4c4da"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const loginBtn = document.getElementById("loginBtn");
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", () => {
+ const showing = passwordInput.type === "password";
+ passwordInput.type = showing ? "text" : "password";
+ togglePassword.textContent = showing ? "HIDE" : "SHOW";
+ togglePassword.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+});
+
+form.addEventListener("submit", async (event) => {
+ event.preventDefault();
+ const email = document.getElementById("email").value.trim();
+ const password = passwordInput.value;
+
+ loginBtn.disabled = true;
+ loginBtn.textContent = "SIGNING IN...";
+ message.style.color = "#d9a4ff";
+ message.textContent = "Please wait...";
+
+ try {
+  await signInWithEmailAndPassword(auth, email, password);
+  message.style.color = "#aaffcc";
+  message.textContent = "LOGIN SUCCESSFUL! Redirecting...";
+  window.setTimeout(() => {
+   window.location.replace("home.html");
+  }, 800);
+ } catch (error) {
+  console.error("Firebase login error:", error);
+  message.style.color = "#ff8fa3";
+  message.textContent = error.code === "auth/network-request-failed"
+   ? "Network error. Check your internet connection."
+   : "Login failed. Check your email and password.";
+  loginBtn.disabled = false;
+  loginBtn.textContent = "LOGIN";
+ }
+});
+</script>
+</body>
+</html>
